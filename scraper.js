@@ -35,7 +35,7 @@ class GoogleMapsScraper {
       const searchQuery = location ? `${query} ${location}` : query;
       const url = `https://www.google.com/maps/search/${encodeURIComponent(searchQuery)}`;
       
-      console.log(`🔍 Mencari: ${searchQuery}`);
+      console.log(`Mencari: ${searchQuery}`);
       await this.page.goto(url, { waitUntil: 'networkidle2', timeout: this.timeout });
 
       // Wait for results to load
@@ -46,7 +46,7 @@ class GoogleMapsScraper {
 
       // Extract place URLs first
       const placeUrls = await this.extractPlaceUrls(maxResults);
-      console.log(`📍 Ditemukan ${placeUrls.length} tempat, mengambil detail...`);
+      console.log(`Ditemukan ${placeUrls.length} tempat, mengambil detail...`);
 
       // Get detailed info for each place
       const places = [];
@@ -59,7 +59,7 @@ class GoogleMapsScraper {
         await this.sleep(1000); // Delay to avoid rate limiting
       }
       
-      console.log(`✅ Selesai! Total ${places.length} tempat berhasil di-scrape\n`);
+      console.log(`Selesai! Total ${places.length} tempat berhasil di-scrape`);
       return places;
 
     } catch (error) {

@@ -23,94 +23,87 @@ npm install
 
 ## Cara Penggunaan
 
-### Mode CLI - Interactive
+### Command Line (Super Simple!)
 
-Jalankan tanpa argument untuk mode interaktif:
-
-```bash
-npm start
-```
-
-Lalu ikuti petunjuk:
-1. Masukkan kata kunci (contoh: `restaurant`, `hotel`, `cafe`)
-2. Masukkan lokasi (contoh: `Jakarta`, `Bali`)
-3. Tentukan jumlah hasil yang diinginkan
-
-### Mode CLI - Command Line Arguments
-
-Atau langsung dengan arguments untuk lebih cepat:
+Langsung ketik command dan jalankan:
 
 ```bash
 # Format dasar
-npm start -- bakso
+npm start -- <query>
 
 # Dengan lokasi
-npm start -- restaurant -l Jakarta
+npm start -- <query> -l <lokasi>
 
-# Dengan lokasi dan jumlah hasil
-npm start -- "coffee shop" -l Bandung -n 20
-
-# Tampilkan browser (non-headless)
-npm start -- hotel -l Bali --no-headless
+# Dengan jumlah hasil
+npm start -- <query> -l <lokasi> -n <jumlah>
 ```
 
-**Contoh penggunaan:**
+**Contoh:**
 ```bash
-npm start -- "bakso malang" -l Malang -n 15
-npm start -- cafe -l "Jakarta Selatan" -n 10
-npm start -- hotel -l Bali -n 5
+npm start -- bakso
+npm start -- restaurant -l Jakarta
+npm start -- "coffee shop" -l Bandung -n 20
+npm start -- hotel -l Bali -n 15
 ```
 
-Hasil otomatis tersimpan dalam format CSV dan JSON!
+**Options:**
+- `-l, --location <lokasi>` - Lokasi pencarian (opsional)
+- `-n, --number <jumlah>` - Jumlah hasil maksimal (default: 10)
+- `--show-browser` - Tampilkan browser (default: hidden)
 
-### Contoh Penggunaan CLI
+### Contoh Output
 
-**Mode Interaktif:**
-```
-npm start
-
-📝 Masukkan kata kunci: bakso
-📍 Masukkan lokasi: Malang
-🔢 Jumlah hasil maksimal: 15
-
-⏳ Memulai scraping...
-   Mode: Headless (background)
-   Query: bakso
-   Lokasi: Malang
-   Max hasil: 15
-```
-
-**Mode Command Line:**
 ```bash
 npm start -- bakso -l Malang -n 15
 
-⏳ Memulai scraping...
-   Mode: Headless (background)
-   Query: bakso
-   Lokasi: Malang
-   Max hasil: 15
-```
+╔═══════════════════════════════════════════╗
+║   🗺️  GOOGLE MAPS SCRAPER   🗺️           ║
+╚═══════════════════════════════════════════╝
 
-Output yang sama:
-```
+📋 Parameter:
+   Query    : bakso
+   Lokasi   : Malang
+   Jumlah   : 15 tempat
+   Mode     : Headless (background)
+   Estimasi : ~1 menit
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 🔍 Mencari: bakso Malang
 📍 Ditemukan 15 tempat, mengambil detail...
    1/15 - Mengambil data...
+   2/15 - Mengambil data...
    ...
 ✅ Selesai! Total 15 tempat berhasil di-scrape
 
-📁 File CSV: bakso-malang-2025-11-19.csv
-📁 File JSON: bakso-malang-2025-11-19.json
-```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-## Options
+✅ SELESAI!
 
-```
-Options:
-  -l, --location <location>  Lokasi pencarian (contoh: Jakarta, Bali)
-  -n, --number <number>      Jumlah hasil maksimal (default: 10)
-  --no-headless             Tampilkan browser (default: headless)
-  -h, --help                Tampilkan help
+📊 Hasil:
+   15 tempat berhasil di-scrape
+   Waktu: 0m 47s
+
+📁 File tersimpan:
+   CSV  : bakso-malang-2025-11-19T12-30-45.csv
+   JSON : bakso-malang-2025-11-19T12-30-45.json
+
+📋 Preview hasil:
+
+1. Bakso Malang Cak Cull
+   ⭐ 4.1 | 📝 (416) | 📍 Jl. Sigura - Gura No.34
+   📞 (0341) 571-xxx
+
+2. Bakso President
+   ⭐ 4.3 | 📝 (892) | 📍 Jl. Bendungan Sigura-Gura
+
+3. Bakso Bakar Pak Man
+   ⭐ 4.5 | 📝 (1,234) | 📍 Jl. Veteran No. 12
+   📞 0812-xxxx-xxxx
+
+   ... dan 12 tempat lainnya (lihat file CSV/JSON)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
 ## Data Yang Di-Scrape
